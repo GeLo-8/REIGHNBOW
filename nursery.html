@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReighNbow Nursery LMS</title>
+
+<style>
+
+body{
+  margin:0;
+  font-family:Segoe UI;
+  background:linear-gradient(135deg,#ffe5ec,#e0f7ff,#e7ffe7,#fff7cc);
+  background-size:300% 300%;
+  animation:bg 15s ease infinite;
+}
+
+@keyframes bg{
+  0%{background-position:0 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0 50%}
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  padding:10px;
+  position:sticky;
+  top:0;
+  z-index:999;
+  background:rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+}
+
+.navbar a{
+  text-decoration:none;
+  font-weight:600;
+  font-size:13px;
+  color:#444;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.85);
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:20px;
+  color:white;
+  background:rgba(0,0,0,0.25);
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:10px;
+}
+
+/* QUARTERS */
+.quarter{
+  margin:12px 0;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+.qbtn{
+  width:100%;
+  padding:16px;
+  border:none;
+  font-weight:bold;
+  text-align:left;
+  cursor:pointer;
+  font-size:15px;
+}
+
+.q1{background:linear-gradient(135deg,#ffd6e0,#fff)}
+.q2{background:linear-gradient(135deg,#cfe8ff,#fff)}
+.q3{background:linear-gradient(135deg,#d6ffe3,#fff)}
+.q4{background:linear-gradient(135deg,#fff3c4,#fff)}
+
+.panel{
+  display:none;
+  padding:10px;
+  background:#fff;
+}
+
+/* WEEK */
+.week{
+  margin:10px 0;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 5px 12px rgba(0,0,0,0.08);
+}
+
+/* default week button */
+.week button{
+  width:100%;
+  padding:12px;
+  border:none;
+  font-weight:bold;
+  text-align:left;
+  cursor:pointer;
+  color:#222;
+  border-radius:0;
+}
+
+/* 🌈 WEEK RAINBOW FIX (SAFE CLASS BASED) */
+.w1{background:linear-gradient(90deg,#ff4d4d,#ffcc00,#66ff66);}
+.w2{background:linear-gradient(90deg,#ffcc00,#66ff66,#66ccff);}
+.w3{background:linear-gradient(90deg,#66ff66,#66ccff,#b266ff);}
+.w4{background:linear-gradient(90deg,#66ccff,#b266ff,#ff66b2);}
+.w5{background:linear-gradient(90deg,#b266ff,#ff66b2,#ff4d4d);}
+.w6{background:linear-gradient(90deg,#ff66b2,#ff4d4d);}
+.w7{background:linear-gradient(90deg,#ffcc00,#ff66b2);}
+.w8{background:linear-gradient(90deg,#66ff66,#b266ff);}
+.w9{background:linear-gradient(90deg,#66ccff,#ffcc00);}
+.w10{background:linear-gradient(90deg,#ff4d4d,#66ccff);}
+
+.weekbox{
+  display:none;
+  padding:10px;
+}
+
+/* DAY */
+.day{
+  margin-top:8px;
+}
+
+.day button{
+  width:100%;
+  padding:12px;
+  border:none;
+  text-align:left;
+  font-weight:700;
+  cursor:pointer;
+  border-radius:12px;
+  background:#fff;
+  border-left:6px solid #4da3ff;
+  box-shadow:0 4px 10px rgba(0,0,0,0.12);
+}
+
+.content{
+  display:none;
+  padding:10px;
+  font-size:13px;
+  background:#fafafa;
+  border-radius:10px;
+  margin-top:5px;
+}
+
+.content img{
+  width:100%;
+  border-radius:10px;
+  margin:10px 0;
+  box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* NAV BUTTONS */
+.navBtn{
+  padding:8px 15px;
+  border:none;
+  border-radius:8px;
+  margin:5px;
+  cursor:pointer;
+}
+
+.prev{background:#ddd;}
+.next{background:#6c63ff;color:white;}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html">🏠 Home</a>
+  <a href="nursery.html">Nursery</a>
+  <a href="kinder1.html">Kinder 1</a>
+  <a href="kinder2.html">Kinder 2</a>
+</nav>
+
+<header>
+<h2>🌈 ReighNbow Nursery LMS</h2>
+</header>
+
+<div class="container">
+
+<!-- ================= Q1 ================= -->
+<div class="quarter">
+<button class="qbtn q1" onclick="toggleQ(this)">🍎 Quarter 1 – Foundation Skills</button>
+
+<div class="panel">
+
+<!-- WEEK 1 -->
+<div class="week">
+<button class="w1" onclick="toggleW(this)">Week 1 – Welcome to Classroom</button>
+
+<div class="weekbox">
+
+<!-- DAY 1 -->
+<div class="day">
+<button onclick="toggleD(this)">👋 Day 1 – Rules & Intro</button>
+
+<div class="content">
+
+📘 Classroom Rules Overview:<br>
+<img src="classrules.png">
+
+<p>👀 Look at all the classroom rules first!</p>
+
+<div style="text-align:center;">
+<button class="navBtn next" onclick="startRules()">Start ➡</button>
+</div>
+
+<div id="ruleStep" style="display:none;text-align:center;margin-top:15px;">
+<img id="ruleImg" src="quiet.png">
+<p id="ruleText">🤫 Keep Quiet</p>
+
+<div>
+<button class="navBtn prev" onclick="prevRule()">⬅ Back</button>
+<button class="navBtn next" onclick="nextRule()">Next ➡</button>
+</div>
+</div>
+
+🎯 Activity: Follow each rule step by step.
+
+</div>
+</div>
+
+<!-- DAY 2 -->
+<div class="day">
+<button onclick="toggleD(this)">🧸 Day 2 – My Name</button>
+<div class="content">Say your name and favorite toy</div>
+</div>
+
+<!-- DAY 3 -->
+<div class="day">
+<button onclick="toggleD(this)">🔢 Day 3 – Counting 1–5</button>
+<div class="content">Counting practice</div>
+</div>
+
+<!-- DAY 4 -->
+<div class="day">
+<button onclick="toggleD(this)">📊 Day 4 – Review and Counting</button>
+<div class="content">Review numbers 1–5</div>
+</div>
+
+<!-- DAY 5 -->
+<div class="day">
+<button onclick="toggleD(this)">🌟 Day 5 – Performance Check</button>
+<div class="content">Assessment activity</div>
+</div>
+
+</div>
+</div>
+
+<!-- WEEK 2–10 -->
+<div class="week"><button class="w2" onclick="toggleW(this)">Week 2</button><div class="weekbox"></div></div>
+<div class="week"><button class="w3" onclick="toggleW(this)">Week 3</button><div class="weekbox"></div></div>
+<div class="week"><button class="w4" onclick="toggleW(this)">Week 4</button><div class="weekbox"></div></div>
+<div class="week"><button class="w5" onclick="toggleW(this)">Week 5</button><div class="weekbox"></div></div>
+<div class="week"><button class="w6" onclick="toggleW(this)">Week 6</button><div class="weekbox"></div></div>
+<div class="week"><button class="w7" onclick="toggleW(this)">Week 7</button><div class="weekbox"></div></div>
+<div class="week"><button class="w8" onclick="toggleW(this)">Week 8</button><div class="weekbox"></div></div>
+<div class="week"><button class="w9" onclick="toggleW(this)">Week 9</button><div class="weekbox"></div></div>
+<div class="week"><button class="w10" onclick="toggleW(this)">Week 10</button><div class="weekbox"></div></div>
+
+</div>
+</div>
+
+<!-- Q2–Q4 -->
+<div class="quarter"><button class="qbtn q2" onclick="toggleQ(this)">Quarter 2</button><div class="panel"></div></div>
+<div class="quarter"><button class="qbtn q3" onclick="toggleQ(this)">Quarter 3</button><div class="panel"></div></div>
+<div class="quarter"><button class="qbtn q4" onclick="toggleQ(this)">Quarter 4</button><div class="panel"></div></div>
+
+</div>
+
+<script>
+
+function toggleQ(btn){
+  let p = btn.nextElementSibling;
+  p.style.display = (p.style.display==="block")?"none":"block";
+}
+
+function toggleW(btn){
+  let w = btn.nextElementSibling;
+  w.style.display = (w.style.display==="block")?"none":"block";
+}
+
+function toggleD(btn){
+  let c = btn.nextElementSibling;
+  c.style.display = (c.style.display==="block")?"none":"block";
+}
+
+/* RULE SYSTEM */
+let rules = [
+  {img:"quiet.png", text:"🤫 Keep Quiet"},
+  {img:"listen.png", text:"👂 Listen"},
+  {img:"raise.png", text:"✋ Raise Hand"},
+  {img:"watch.png", text:"🎥 Watch"},
+  {img:"sing.png", text:"🎶 Music Time"}
+];
+
+let current = 0;
+
+function startRules(){
+  document.getElementById("ruleStep").style.display="block";
+  showRule();
+}
+
+function showRule(){
+  document.getElementById("ruleImg").src = rules[current].img;
+  document.getElementById("ruleText").innerText = rules[current].text;
+}
+
+function nextRule(){
+  if(current < rules.length-1){
+    current++;
+    showRule();
+  }
+}
+
+function prevRule(){
+  if(current>0){
+    current--;
+    showRule();
+  }
+}
+
+</script>
+
+</body>
+</html>

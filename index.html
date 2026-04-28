@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ReighNbow Learning Hub</title>
+
+<style>
+
+/* ================= BACKGROUND ================= */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+
+  background: linear-gradient(135deg,#fbc2eb,#a1c4fd,#c2ffd8,#fff1a8);
+  background-size: 300% 300%;
+  animation: bg 20s infinite;
+}
+
+@keyframes bg {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* ================= HEADER (RESTORED PREMIUM) ================= */
+header {
+  text-align: center;
+  padding: clamp(10px, 3vw, 25px);
+
+  background: linear-gradient(135deg,
+    rgba(255,255,255,0.45),
+    rgba(255,255,255,0.20),
+    rgba(255,255,255,0.35)
+  );
+
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+}
+
+/* ================= TITLE IMAGE ================= */
+.title-logo {
+  width: min(90%, 650px);
+  height: auto;
+
+  display: block;
+  margin: 10px auto;
+
+  padding: 8px;
+  border-radius: 16px;
+
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.25));
+
+  animation: floatGlow 4s ease-in-out infinite;
+}
+
+@keyframes floatGlow {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-4px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ================= WELCOME ================= */
+.welcome {
+  text-align: center;
+  margin: 25px auto;
+  padding: 25px;
+  max-width: 850px;
+
+  background: linear-gradient(
+    135deg,
+    #ff4d6d,
+    #ffb703,
+    #8ac926,
+    #1982c4,
+    #6a4c93,
+    #ff4d6d
+  );
+
+  background-size: 300%;
+  animation: rainbowBG 10s linear infinite;
+
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  color: white;
+}
+
+@keyframes rainbowBG {
+  0% { background-position: 0% }
+  100% { background-position: 300% }
+}
+
+/* ================= CONTAINER ================= */
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+@media(min-width:600px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(min-width:900px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* ICON BOUNCE */
+.icon {
+  font-size: 45px;
+  display: inline-block;
+  animation: bounce 1.8s infinite;
+}
+
+@keyframes bounce {
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+/* LINKS */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ROUTINE */
+details {
+  margin-top: 10px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+summary {
+  font-weight: bold;
+  cursor: pointer;
+  padding: 10px;
+  background: #ff4d6d;
+  color: white;
+  border-radius: 10px;
+}
+
+/* MEDIA */
+img, video {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  font-size: 12px;
+  padding: 20px;
+  color: #555;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <img src="title.png" class="title-logo">
+</header>
+
+<!-- WELCOME -->
+<div class="welcome">
+  <h2>Welcome to ReighNbow Learning Hub</h2>
+  <p>
+    A colorful and guided learning space where children explore,
+    learn, and grow step-by-step through fun lessons and activities.
+  </p>
+</div>
+
+<div class="container">
+
+<!-- CLASS ROUTINE -->
+<div class="card">
+
+<h2> Class Routine</h2>
+
+<details>
+  <summary>🎵 National Anthem</summary>
+  <video controls>
+    <source src="lupanghinirang.mp4" type="video/mp4">
+  </video>
+</details>
+
+<details>
+  <summary>🙏 Opening Prayer</summary>
+  <img src="opening.png">
+</details>
+
+<details>
+  <summary>🙏 Closing Prayer</summary>
+  <img src="closing.png">
+</details>
+
+</div>
+
+<!-- SELECT LEVEL -->
+<h2 style="text-align:center;">Select Level</h2>
+
+<div class="grid">
+
+<a href="nursery.html">
+  <div class="card">
+    <div class="icon">🧸</div>
+    <h3>Nursery</h3>
+    <p>Early learning basics</p>
+  </div>
+</a>
+
+<a href="kinder1.html">
+  <div class="card">
+    <div class="icon">🎨</div>
+    <h3>Kinder 1</h3>
+    <p>Fun guided lessons</p>
+  </div>
+</a>
+
+<a href="kinder2.html">
+  <div class="card">
+    <div class="icon">📚</div>
+    <h3>Kinder 2</h3>
+    <p>School readiness</p>
+  </div>
+</a>
+
+</div>
+
+</div>
+
+<footer>
+© ReighNbow Learning Hub
+</footer>
+
+</body>
+</html>
